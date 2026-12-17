@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.supadata.ai https://www.youtube.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e3edda">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17211c">
+  <meta name="description" content="Incolla un link di YouTube o Instagram e leggi le parole del video.">
+  <meta name="apple-mobile-web-app-title" content="Steno">
+  <title>Steno</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main id="home">
+    <header class="bar">
+      <h1 class="wordmark">Steno</h1>
+      <button type="button" class="quiet" id="open-settings">Impostazioni</button>
+    </header>
+
+    <form id="link-form" novalidate>
+      <label for="link">Link del video</label>
+      <input id="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="YouTube, Short o Instagram" aria-describedby="status">
+      <button type="submit" class="primary" id="go">Incolla e trascrivi</button>
+    </form>
+
+    <div id="working" hidden>
+      <p id="working-text" role="status"></p>
+      <div class="scribble" aria-hidden="true"></div>
+      <button type="button" class="quiet" id="cancel">Annulla</button>
+    </div>
+
+    <div id="status" role="alert"></div>
+
+    <section aria-labelledby="history-title">
+      <h2 id="history-title">Trascrizioni</h2>
+      <ul id="history"></ul>
+      <p id="history-empty">Qui resteranno i video che trascrivi. Riaprirli non consuma crediti.</p>
+    </section>
+  </main>
+
+  <main id="reader" hidden>
+    <header class="bar">
+      <a class="quiet" href="#">Indietro</a>
+      <button type="button" class="quiet danger" id="delete">Elimina</button>
+    </header>
+    <div class="heading">
+      <h1 id="reader-title" tabindex="-1"></h1>
+      <p id="reader-meta"></p>
+      <p><a id="reader-source" target="_blank" rel="noopener">Apri il video</a></p>
+    </div>
+    <div class="options">
+      <label class="check"><input type="checkbox" id="times"> Mostra i minuti</label>
+      <label class="language" id="language-box" hidden>Lingua <select id="language"></select></label>
+    </div>
+    <div id="reader-status" role="alert"></div>
+    <article id="transcript"></article>
+    <footer class="actions">
+      <button type="button" class="primary" id="copy">Copia il testo</button>
+      <button type="button" class="secondary" id="share">Condividi</button>
+    </footer>
+  </main>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form method="dialog" id="key-form">
+      <h2 id="settings-title">Impostazioni</h2>
+      <p id="key-help">Le trascrizioni le fa Supadata, gratis fino a 100 crediti al mese. Serve una chiave personale:</p>
+      <ol>
+        <li>Crea un account su <a href="https://dash.supadata.ai" target="_blank" rel="noopener">dash.supadata.ai</a></li>
+        <li>Copia la «API key»</li>
+        <li>Incollala qui sotto</li>
+      </ol>
+      <label for="key">Chiave Supadata</label>
+      <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="key-status">
+      <p id="key-status" role="status"></p>
+      <p class="note">Un video con sottotitoli costa 1 credito. Se le parole vanno ricavate dall'audio, 2 crediti al minuto. La chiave resta solo su questo telefono.</p>
+      <div class="actions">
+        <button type="submit" class="primary" id="save-key">Salva</button>
+        <button type="button" class="secondary" id="close-settings">Chiudi</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript>Steno ha bisogno di JavaScript per funzionare.</noscript>
+</body>
+</html>
